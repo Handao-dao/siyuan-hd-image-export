@@ -35,7 +35,7 @@ module.exports = {
       patterns: [
         { from: "plugin.json", to: "plugin.json" },
         { from: "README.md", to: "README.md" },
-        { from: "index.css", to: "index.css" },
+        { from: "LICENSE", to: "LICENSE", toType: "file" },
         { from: "icon.png", to: "icon.png", noErrorOnMissing: true },
         { from: "preview.png", to: "preview.png", noErrorOnMissing: true },
         { from: "fonts", to: "fonts", noErrorOnMissing: true }
