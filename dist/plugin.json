@@ -6,6 +6,17 @@
   "minAppVersion": "3.0.0",
   "backends": ["windows", "linux", "darwin"],
   "frontends": ["desktop"],
+  "readme": {
+    "default": "README.md",
+    "zh_CN": "README.md"
+  },
+  "keywords": [
+    "image export",
+    "高清截图",
+    "分页导出",
+    "笔记分享",
+    "小红书"
+  ],
   "displayName": {
     "default": "高清分段图片导出",
     "zh_CN": "高清分段图片导出"

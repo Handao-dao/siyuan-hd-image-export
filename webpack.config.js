@@ -36,6 +36,7 @@ module.exports = {
         { from: "plugin.json", to: "plugin.json" },
         { from: "README.md", to: "README.md" },
         { from: "icon.png", to: "icon.png", noErrorOnMissing: true },
+        { from: "preview.png", to: "preview.png", noErrorOnMissing: true },
         { from: "fonts", to: "fonts", noErrorOnMissing: true }
       ]
     })
