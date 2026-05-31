@@ -1,0 +1,17 @@
+{
+  "name": "siyuan-hd-image-export",
+  "author": "HP-Agent",
+  "url": "https://github.com/Handao-dao/siyuan-hd-image-export",
+  "version": "0.1.0",
+  "minAppVersion": "3.0.0",
+  "backends": ["windows", "linux", "darwin"],
+  "frontends": ["desktop"],
+  "displayName": {
+    "default": "高清分段图片导出",
+    "zh_CN": "高清分段图片导出"
+  },
+  "description": {
+    "default": "Export the current document as multiple high-resolution PNG images.",
+    "zh_CN": "将当前文档导出为多张高清 PNG，缓解原生导出的清晰度下降和渲染丢失问题，适合小红书等图文分享场景。"
+  }
+}
