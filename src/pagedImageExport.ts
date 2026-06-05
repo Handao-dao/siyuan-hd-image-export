@@ -133,20 +133,7 @@ async function waitForStableLayout(element: HTMLElement): Promise<void> {
 
 function getFontUrls(filename: string): string[] {
   const encoded = encodeURIComponent(filename);
-  return Array.from(new Set([
-    `./fonts/${encoded}`,
-    `fonts/${encoded}`,
-    `/plugins/siyuan-hd-image-export/fonts/${encoded}`,
-    `plugins/siyuan-hd-image-export/fonts/${encoded}`,
-    `/plugins/${filename}`,
-    `/plugins/${encoded}`,
-    `plugins/${filename}`,
-    `plugins/${encoded}`,
-    `../${filename}`,
-    `../${encoded}`,
-    `../plugins/${filename}`,
-    `../plugins/${encoded}`
-  ]));
+  return [`/plugins/siyuan-hd-image-export/fonts/${encoded}`];
 }
 
 async function tryLoadFont(filename: string): Promise<boolean> {
@@ -157,10 +144,9 @@ async function tryLoadFont(filename: string): Promise<boolean> {
       const face = new FontFace(EXPORT_FONT_FAMILY, `url("${url}")`);
       const loaded = await face.load();
       document.fonts.add(loaded);
-      console.info(`[siyuan-hd-image-export] export font loaded: ${filename} from ${url}`);
       return true;
-    } catch (error) {
-      console.debug(`[siyuan-hd-image-export] export font failed: ${filename} from ${url}`, error);
+    } catch {
+      continue;
     }
   }
 
@@ -176,7 +162,6 @@ async function resolveExportFontStack(): Promise<string> {
           return `"${EXPORT_FONT_FAMILY}", ${SYSTEM_FONT_STACK}`;
         }
       }
-      console.info("[siyuan-hd-image-export] local export font unavailable, using system font stack.");
       return SYSTEM_FONT_STACK;
     })();
   }

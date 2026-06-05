@@ -1160,20 +1160,7 @@ async function waitForStableLayout(element) {
 }
 function getFontUrls(filename) {
   const encoded = encodeURIComponent(filename);
-  return Array.from(/* @__PURE__ */ new Set([
-    `./fonts/${encoded}`,
-    `fonts/${encoded}`,
-    `/plugins/siyuan-hd-image-export/fonts/${encoded}`,
-    `plugins/siyuan-hd-image-export/fonts/${encoded}`,
-    `/plugins/${filename}`,
-    `/plugins/${encoded}`,
-    `plugins/${filename}`,
-    `plugins/${encoded}`,
-    `../${filename}`,
-    `../${encoded}`,
-    `../plugins/${filename}`,
-    `../plugins/${encoded}`
-  ]));
+  return [`/plugins/siyuan-hd-image-export/fonts/${encoded}`];
 }
 async function tryLoadFont(filename) {
   if (!("FontFace" in window) || !document.fonts) return false;
@@ -1182,10 +1169,9 @@ async function tryLoadFont(filename) {
       const face = new FontFace(EXPORT_FONT_FAMILY, `url("${url}")`);
       const loaded = await face.load();
       document.fonts.add(loaded);
-      console.info(`[siyuan-hd-image-export] export font loaded: ${filename} from ${url}`);
       return true;
-    } catch (error) {
-      console.debug(`[siyuan-hd-image-export] export font failed: ${filename} from ${url}`, error);
+    } catch {
+      continue;
     }
   }
   return false;
@@ -1199,7 +1185,6 @@ async function resolveExportFontStack() {
           return `"${EXPORT_FONT_FAMILY}", ${SYSTEM_FONT_STACK}`;
         }
       }
-      console.info("[siyuan-hd-image-export] local export font unavailable, using system font stack.");
       return SYSTEM_FONT_STACK;
     })();
   }
@@ -1693,7 +1678,6 @@ class HdImageExportPlugin extends external_siyuan_namespaceObject.Plugin {
       element: this.createStatusBarButton(),
       position: "right"
     });
-    (0,external_siyuan_namespaceObject.showMessage)("\u9AD8\u6E05\u5206\u6BB5\u56FE\u7247\u5BFC\u51FA\u5DF2\u52A0\u8F7D\uFF1A\u53EF\u70B9\u51FB\u5E95\u90E8\u201C\u9AD8\u6E05\u5BFC\u51FA\u201D\u6216\u6B63\u6587\u53F3\u952E\u4F7F\u7528", 5e3);
   }
   onunload() {
     this.eventBus.off("open-menu-content", this.contentMenuEventBindThis);

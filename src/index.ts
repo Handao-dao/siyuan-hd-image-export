@@ -108,7 +108,6 @@ export default class HdImageExportPlugin extends Plugin {
       position: "right"
     });
 
-    showMessage("高清分段图片导出已加载：可点击底部“高清导出”或正文右键使用", 5000);
   }
 
   onunload() {
