@@ -85,21 +85,8 @@ export default class HdImageExportPlugin extends Plugin {
       icon: "iconHdImageExport",
       title: "高清分段导出图片",
       position: "right",
-      callback: (event: MouseEvent) => {
-        const menu = new Menu("siyuan-hd-image-export-menu");
-        menu.addItem({
-          icon: "iconHdImageExport",
-          label: "高清分段导出当前文档",
-          click: () => {
-            void this.exportCurrentDocument();
-          }
-        });
-        const rect = this.topBarElement?.getBoundingClientRect();
-        menu.open({
-          x: rect?.left ?? event.clientX,
-          y: rect?.bottom ?? event.clientY,
-          isLeft: true
-        });
+      callback: () => {
+        void this.exportCurrentDocument();
       }
     });
 

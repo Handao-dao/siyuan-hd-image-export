@@ -1,6 +1,6 @@
 {
   "name": "siyuan-hd-image-export",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Export the current SiYuan document as multiple high-resolution PNG images.",
   "private": true,
   "type": "commonjs",

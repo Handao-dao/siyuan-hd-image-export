@@ -1657,21 +1657,8 @@ class HdImageExportPlugin extends external_siyuan_namespaceObject.Plugin {
       icon: "iconHdImageExport",
       title: "\u9AD8\u6E05\u5206\u6BB5\u5BFC\u51FA\u56FE\u7247",
       position: "right",
-      callback: (event) => {
-        const menu = new external_siyuan_namespaceObject.Menu("siyuan-hd-image-export-menu");
-        menu.addItem({
-          icon: "iconHdImageExport",
-          label: "\u9AD8\u6E05\u5206\u6BB5\u5BFC\u51FA\u5F53\u524D\u6587\u6863",
-          click: () => {
-            void this.exportCurrentDocument();
-          }
-        });
-        const rect = this.topBarElement?.getBoundingClientRect();
-        menu.open({
-          x: rect?.left ?? event.clientX,
-          y: rect?.bottom ?? event.clientY,
-          isLeft: true
-        });
+      callback: () => {
+        void this.exportCurrentDocument();
       }
     });
     this.statusBarElement = this.addStatusBar({
