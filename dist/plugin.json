@@ -2,10 +2,16 @@
   "name": "siyuan-hd-image-export",
   "author": "HP-Agent",
   "url": "https://github.com/Handao-dao/siyuan-hd-image-export",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "3.0.0",
-  "backends": ["windows", "linux", "darwin"],
-  "frontends": ["desktop"],
+  "backends": [
+    "windows",
+    "linux",
+    "darwin"
+  ],
+  "frontends": [
+    "desktop"
+  ],
   "readme": {
     "default": "README.md",
     "zh_CN": "README.md"
@@ -18,8 +24,7 @@
     "小红书"
   ],
   "displayName": {
-    "default": "高清分段图片导出",
-    "zh_CN": "高清分段图片导出"
+    "default": "高清分段图片导出"
   },
   "description": {
     "default": "Export the current document as multiple high-resolution PNG images.",

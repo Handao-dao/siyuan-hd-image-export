@@ -94,9 +94,10 @@ export default class HdImageExportPlugin extends Plugin {
             void this.exportCurrentDocument();
           }
         });
+        const rect = this.topBarElement?.getBoundingClientRect();
         menu.open({
-          x: event.clientX,
-          y: event.clientY,
+          x: rect?.left ?? event.clientX,
+          y: rect?.bottom ?? event.clientY,
           isLeft: true
         });
       }
