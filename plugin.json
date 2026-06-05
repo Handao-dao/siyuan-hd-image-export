@@ -2,7 +2,7 @@
   "name": "siyuan-hd-image-export",
   "author": "HP-Agent",
   "url": "https://github.com/Handao-dao/siyuan-hd-image-export",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "minAppVersion": "3.0.0",
   "backends": [
     "windows",
@@ -13,8 +13,7 @@
     "desktop"
   ],
   "readme": {
-    "default": "README.md",
-    "zh_CN": "README.md"
+    "default": "README.md"
   },
   "keywords": [
     "image export",
